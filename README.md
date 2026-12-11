@@ -87,7 +87,8 @@ behältst du wie bisher in der Audio-Mischpult-Spalte.
 Das Projekt basiert auf dem offiziellen
 [obs-plugintemplate](https://github.com/obsproject/obs-plugintemplate).
 Jeder Push baut automatisch über GitHub Actions für Windows, macOS und Linux.
-Ein Tag wie `1.0.1` erzeugt ein neues Release mit Installer.
+Für ein neues Release die Versionsnummer in `buildspec.json` erhöhen und auf
+`main` pushen: Das Release mit Installer wird dann automatisch erstellt.
 
 Lokal unter Windows (Visual Studio 2022, CMake 3.28+):
 
