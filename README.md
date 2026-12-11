@@ -2,6 +2,13 @@
 
 **Deutsch** · [English below](#english)
 
+Zwei Werkzeuge für OBS Studio:
+
+- **Inhalts-Zoom (maskenfest):** Filter, der den Bildinhalt zoomt, ohne die Maske zu verändern
+- **Quellen-Instanz (eigene Filter):** dieselbe Kamera in jeder Szene mit anderen Filtern
+
+### Inhalts-Zoom
+
 Ein Filter für OBS Studio, der den **Bildinhalt** einer Quelle (z. B. einer
 Kamera) hinein- oder herauszoomt, **ohne die Grösse der Quelle zu verändern**.
 Filter, die danach kommen, zum Beispiel **„Bildmaske/Überblendung“**, bleiben
@@ -49,6 +56,32 @@ Benötigt **OBS Studio 31 oder neuer**.
 **Hotkeys:** Unter *Einstellungen → Hotkeys* gibt es für jede Quelle mit
 diesem Filter „Inhalts-Zoom: Reinzoomen / Rauszoomen / Zurücksetzen“.
 
+## Filter pro Szene: „Quellen-Instanz (eigene Filter)“
+
+In OBS hängen Filter immer an der **Quelle**. Benutzt du dieselbe Kamera in
+mehreren Szenen, wirkt jede Filteränderung in allen Szenen. Mit diesem Plugin
+gibt es dafür eine neue Quelle: die **Quellen-Instanz**. Sie zeigt das Bild
+einer anderen Quelle, hat aber **ihre eigene Filterliste**. Die Kamera wird
+trotzdem nur einmal geöffnet.
+
+So richtest du es ein:
+
+1. Lege eine Szene **„Quellen“** an und füge dort deine Kamera ein. Diese
+   Szene zeigst du nie live, sie dient nur als Ablage.
+2. In jeder Szene, in der du die Kamera brauchst: **+** →
+   **„Quellen-Instanz (eigene Filter)“** → als *Quelle* deine Kamera auswählen.
+3. Filter (Zoom, Maske, Farbkorrektur …) legst du **auf die Instanz**, nicht
+   auf die Kamera. Jede Szene hat so ihre eigenen Filter.
+
+Filter auf der Original-Kamera gelten weiterhin **überall**. Das ist praktisch
+für Dinge wie Farbkorrektur, die in allen Szenen gleich sein sollen.
+
+Die Instanz zeigt nur das Bild. Den Ton der Kamera oder des Mikrofons
+behältst du wie bisher in der Audio-Mischpult-Spalte.
+
+> Tipp: Willst du einen Filter auf **alles** in einer Szene legen, geht das
+> schon ohne Plugin: Rechtsklick auf die Szene in der Liste „Szenen“ → **Filter**.
+
 ## Selbst bauen
 
 Das Projekt basiert auf dem offiziellen
@@ -89,5 +122,10 @@ Requires OBS Studio 31 or newer.
 and drag it **above** the image mask in the filter list. Settings: zoom
 factor, center X/Y, stay inside the image, edge mode for zooming out,
 smoothing, and hotkeys for zoom in, zoom out and reset.
+
+**Per-scene filters:** add the source **“Source Instance (own filters)”**,
+pick your camera as its source and put filters on the instance. Each scene can
+have its own instance with its own filters, while the camera is opened only
+once. Filters on the original source still apply everywhere.
 
 License: GPL-2.0-or-later.

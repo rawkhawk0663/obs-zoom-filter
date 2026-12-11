@@ -30,9 +30,6 @@
 #include <math.h>
 #include <plugin-support.h>
 
-OBS_DECLARE_MODULE()
-OBS_MODULE_USE_DEFAULT_LOCALE(PLUGIN_NAME, "en-US")
-
 #define S_ZOOM "zoom"
 #define S_CENTER_X "center_x"
 #define S_CENTER_Y "center_y"
@@ -320,7 +317,7 @@ static void zoom_render(void *data, gs_effect_t *effect)
 /* Registrierung                                                       */
 /* ------------------------------------------------------------------ */
 
-static struct obs_source_info zoom_filter_info = {
+struct obs_source_info zoom_filter_info = {
 	.id = "content_zoom_filter",
 	.type = OBS_SOURCE_TYPE_FILTER,
 	.output_flags = OBS_SOURCE_VIDEO,
@@ -333,10 +330,3 @@ static struct obs_source_info zoom_filter_info = {
 	.video_tick = zoom_tick,
 	.video_render = zoom_render,
 };
-
-bool obs_module_load(void)
-{
-	obs_register_source(&zoom_filter_info);
-	blog(LOG_INFO, "[obs-zoom-filter] loaded (version %s)", PLUGIN_VERSION);
-	return true;
-}
