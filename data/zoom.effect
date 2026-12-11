@@ -1,0 +1,52 @@
+// Inhalts-Zoom: vergroessert/verkleinert den Bildinhalt,
+// die Ausgabegroesse der Quelle bleibt gleich.
+
+uniform float4x4 ViewProj;
+uniform texture2d image;
+
+uniform float2 uv_scale;   // = 1 / zoom
+uniform float2 uv_offset;  // = mittelpunkt - 0.5 / zoom
+uniform int    edge_mode;  // 0 = transparent, 1 = schwarz, 2 = Rand strecken
+
+sampler_state textureSampler {
+	Filter    = Linear;
+	AddressU  = Clamp;
+	AddressV  = Clamp;
+};
+
+struct VertData {
+	float4 pos : POSITION;
+	float2 uv  : TEXCOORD0;
+};
+
+VertData VSDefault(VertData v_in)
+{
+	VertData vert_out;
+	vert_out.pos = mul(float4(v_in.pos.xyz, 1.0), ViewProj);
+	vert_out.uv  = v_in.uv;
+	return vert_out;
+}
+
+float4 PSZoom(VertData v_in) : TARGET
+{
+	float2 uv = v_in.uv * uv_scale + uv_offset;
+	float4 color = image.Sample(textureSampler, uv);
+
+	if (edge_mode != 2) {
+		if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+			if (edge_mode == 1)
+				return float4(0.0, 0.0, 0.0, 1.0);
+			return float4(0.0, 0.0, 0.0, 0.0);
+		}
+	}
+	return color;
+}
+
+technique Draw
+{
+	pass
+	{
+		vertex_shader = VSDefault(v_in);
+		pixel_shader  = PSZoom(v_in);
+	}
+}
