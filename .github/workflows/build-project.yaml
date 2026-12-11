@@ -211,6 +211,13 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ matrix.os }}-ccache-x86_64-
 
+      - name: Remove Unneeded APT Sources 🧹
+        run: |
+          : Remove Unneeded APT Sources 🧹
+          # Third-party repositories on the runner image are not needed for
+          # this build and can make "apt-get update" fail when they are down.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+
       - name: Build Plugin 🧱
         uses: ./.github/actions/build-plugin
         with:
