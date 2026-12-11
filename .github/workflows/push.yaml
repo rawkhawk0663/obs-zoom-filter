@@ -27,7 +27,8 @@ jobs:
 
   create-release:
     name: Create Release 🛫
-    if: github.ref_type == 'tag'
+    # Also release when a single platform (e.g. macOS runner capacity) fails
+    if: ${{ !cancelled() && github.ref_type == 'tag' }}
     runs-on: ubuntu-24.04
     needs: build-project
     defaults:
